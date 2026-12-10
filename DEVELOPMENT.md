@@ -1,4 +1,4 @@
-# 照片提色 · 二次开发说明
+# 提色台 · Tone Deck — 二次开发说明
 
 面向协作者的内部实现文档：状态结构、渲染管线、关键函数、GPU 通道与常见扩展点。使用方法见 [README.md](./README.md)，验收基线见 [TESTING.md](./TESTING.md)。
 
