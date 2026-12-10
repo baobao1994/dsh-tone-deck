@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icon.svg" width="88" height="88" alt="Tone Deck" />
+
 # 提色台 · Tone Deck
 
 **调色之前，先看见滑杆会动哪段亮度。**
@@ -98,6 +100,15 @@ dsh plugin --profile <你的 profile> add dsh-tone-deck
 ```
 
 装好后在「设置 → 插件」里启用（或把 `dsh-tone-deck` 加进 profile 的 `dsh.profile.bundles`），刷新面板，侧边栏出现「提色台」。
+
+### 外观
+
+面板的 chrome **跟随 DSH 主题**：宿主是浅色就是浅色，切到深色跟着变，插件没有自己的主题开关。
+图像井、直方图、区域权重这三块**始终是深色**——调色时背景亮度会影响你对明暗的判断，跟 Lightroom 一个道理。
+
+![浅色主题下的插件面板：白色 chrome，图像区保持深色](docs/screenshot-light.jpg)
+
+<sub>上图是同一套皮肤在浅色宿主令牌下的渲染；图像区不随主题走。</sub>
 
 ### 建议页
 
@@ -215,7 +226,8 @@ __toneDebug.gpu                   // GPU 通道内部状态
 ├── demo-kit/             # 示例照片原图与生图提示词
 ├── studio/               # v2 工作台：markup / 皮肤 / 转换与构建脚本 / 预览
 ├── plugin/               # DSH 插件包（dsh-tone-deck）：Host 半片、构建产物、locale、文档
-├── docs/                 # README 截图
+├── icon.svg              # 品牌图标（与 plugin/icon.svg 同源）
+├── docs/                 # README 截图与社交预览图
 ├── README.md             # 本文件
 ├── DEVELOPMENT.md        # 二次开发：状态结构、渲染管线、扩展点
 ├── TESTING.md            # 测试清单与回归基线

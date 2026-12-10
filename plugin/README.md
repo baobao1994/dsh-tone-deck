@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icon.svg" width="72" height="72" alt="Tone Deck" />
+
 # dsh-tone-deck · 提色台
 
 **调色之前，先看见滑杆会动哪段亮度。**
@@ -22,6 +24,9 @@ dsh plugin --profile <你的 profile> add dsh-tone-deck
 
 装好后在「设置 → 插件」里启用（或把 `dsh-tone-deck` 加进 profile 的 `dsh.profile.bundles`），
 刷新面板，侧边栏出现「提色台」。
+
+> **外观**：面板跟随 DSH 主题（浅色 / 深色自动适配），没有独立主题开关；
+> 图像井与直方图始终深色，避免背景亮度干扰对画面的判断。
 
 ## 使用
 
