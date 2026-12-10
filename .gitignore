@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# 临时产物 / 分享包
+.screenshots/
+.trae-html-share-packages/
+
+# 依赖与打包产物
+node_modules/
+*.tgz
+
+# 编辑器
+.vscode/
+.idea/

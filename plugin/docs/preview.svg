@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Tone Deck panel: a photo split between original and processed, a histogram, and four tone sliders">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6886a8"/>
+      <stop offset=".55" stop-color="#a9a9a2"/>
+      <stop offset="1" stop-color="#d8b98e"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b5d70"/>
+      <stop offset="1" stop-color="#223a46"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a2c"/>
+      <stop offset="1" stop-color="#151d18"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6c79a"/>
+      <stop offset="1" stop-color="#b98a5f"/>
+    </linearGradient>
+    <linearGradient id="hist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f0e4" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#f4f0e4" stop-opacity=".04"/>
+    </linearGradient>
+    <clipPath id="photo">
+      <rect x="36" y="36" width="312" height="192" rx="4"/>
+    </clipPath>
+    <clipPath id="rightHalf">
+      <rect x="228" y="36" width="120" height="192"/>
+    </clipPath>
+  </defs>
+
+  <rect x=".5" y=".5" width="639" height="299" rx="14" fill="#17181b" stroke="#2c2d31"/>
+
+  <!-- photo well -->
+  <rect x="24" y="24" width="336" height="216" rx="8" fill="#0d0f11"/>
+
+  <g clip-path="url(#photo)">
+    <!-- original: cool dusk -->
+    <rect x="36" y="36" width="312" height="122" fill="url(#sky)"/>
+    <rect x="36" y="158" width="312" height="70" fill="url(#sea)"/>
+    <path d="M36 210c42-18 70-26 108-20 44 7 80 24 118 20 32-3 58-14 86-22v56H36z" fill="url(#hill)"/>
+
+    <!-- lighthouse -->
+    <path d="M196 118h22l6 74h-34z" fill="#ece7dc"/>
+    <path d="M196 118h22l1 10h-24z" fill="#c9584c"/>
+    <path d="M197 140h20l1 10h-22z" fill="#c9584c"/>
+    <path d="M198 162h18l1 10h-20z" fill="#c9584c"/>
+    <rect x="194" y="108" width="26" height="10" rx="2" fill="#3b3b3b"/>
+    <rect x="200" y="96" width="14" height="12" rx="2" fill="#f0dfb8"/>
+    <path d="M196 96h22l-4-8h-14z" fill="#c9584c"/>
+    <path d="M204 88v-8" stroke="#c9584c" stroke-width="2"/>
+    <path d="M190 192h38" stroke="#8a7f6d" stroke-width="3"/>
+    <path d="M176 196c8-6 22-9 33-9 14 0 28 4 36 10l-6 8h-58z" fill="#d8d2c4" opacity=".55"/>
+
+    <!-- processed: warmer -->
+    <g clip-path="url(#rightHalf)">
+      <rect x="228" y="36" width="120" height="192" fill="url(#warm)" opacity=".42"/>
+    </g>
+  </g>
+
+  <!-- split line + diamond -->
+  <line x1="228" y1="36" x2="228" y2="228" stroke="#f2f0e9" stroke-opacity=".9"/>
+  <rect x="220" y="125" width="16" height="16" transform="rotate(45 228 133)" fill="#d8a64a" stroke="#241a08" stroke-opacity=".45"/>
+
+  <!-- inspector -->
+  <rect x="384" y="24" width="232" height="104" rx="8" fill="#0f1113" stroke="#2c2d31"/>
+  <path d="M392 116c10-2 16-18 24-18 7 0 9 14 17 14 9 0 10-30 18-30 8 0 9 38 18 38 8 0 9-24 17-24 9 0 10 42 19 42 9 0 11-30 19-30 8 0 10 18 18 18 8 0 11-12 20-14v20H392z" fill="url(#hist)"/>
+  <path d="M392 116c10-2 16-18 24-18 7 0 9 14 17 14 9 0 10-30 18-30 8 0 9 38 18 38 8 0 9-24 17-24 9 0 10 42 19 42 9 0 11-30 19-30 8 0 10 18 18 18 8 0 11-12 20-14" fill="none" stroke="#f1ecdf" stroke-width="1.6"/>
+  <path d="M392 108c10-1 16-12 24-12 7 0 9 10 17 10 9 0 10-20 18-20 8 0 9 24 18 24 8 0 9-16 17-16 9 0 10 28 19 28 9 0 11-20 19-20 8 0 10 12 18 12 8 0 11-8 20-10" fill="none" stroke="#f1ecdf" stroke-opacity=".38" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <rect x="384" y="140" width="232" height="100" rx="8" fill="#1c1d20" stroke="#2c2d31"/>
+  <g stroke="#55585c" stroke-width="2" stroke-linecap="round">
+    <line x1="404" y1="160" x2="500" y2="160"/>
+    <line x1="404" y1="184" x2="500" y2="184"/>
+    <line x1="404" y1="208" x2="500" y2="208"/>
+    <line x1="404" y1="232" x2="500" y2="232"/>
+  </g>
+  <g fill="#e9e6dd">
+    <rect x="588" y="153" width="22" height="14" rx="3"/>
+    <rect x="588" y="177" width="22" height="14" rx="3"/>
+    <rect x="588" y="201" width="22" height="14" rx="3"/>
+    <rect x="588" y="225" width="22" height="14" rx="3"/>
+  </g>
+  <g fill="#d8a64a">
+    <rect x="452" y="153" width="9" height="9" transform="rotate(45 456.5 157.5)"/>
+    <rect x="436" y="177" width="9" height="9" transform="rotate(45 440.5 181.5)"/>
+    <rect x="444" y="201" width="9" height="9" transform="rotate(45 448.5 205.5)"/>
+  </g>
+  <rect x="428" y="225" width="9" height="9" transform="rotate(45 432.5 229.5)" fill="#e9e6dd"/>
+
+  <!-- footer strip -->
+  <rect x="24" y="254" width="592" height="22" rx="6" fill="#141619"/>
+  <rect x="36" y="262" width="72" height="4" rx="2" fill="#6d6f6c"/>
+  <rect x="36" y="269" width="34" height="3" rx="1.5" fill="#3c3e3d"/>
+  <rect x="128" y="262" width="52" height="4" rx="2" fill="#6d6f6c"/>
+  <rect x="128" y="269" width="28" height="3" rx="1.5" fill="#3c3e3d"/>
+  <rect x="200" y="262" width="52" height="4" rx="2" fill="#6d6f6c"/>
+  <rect x="200" y="269" width="30" height="3" rx="1.5" fill="#3c3e3d"/>
+  <rect x="464" y="262" width="106" height="4" rx="2" fill="#d8a64a" opacity=".8"/>
+</svg>

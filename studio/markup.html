@@ -1,0 +1,309 @@
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M3 19c3.2 0 4.4-6.4 8-6.4 3.1 0 3.9 4.4 7 4.4 1.1 0 2-.3 3-.8" />
+          <circle cx="7.4" cy="15.4" r="1.1" fill="currentColor" stroke="none" />
+          <circle cx="15.6" cy="13.6" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>提色台</h1>
+        <span class="brand-sub">本地显影 · 不上传</span>
+      </div>
+    </div>
+
+    <div class="doc-meta" id="docMeta">
+      <span class="doc-name" id="photoName">示例照片</span>
+      <span class="doc-dims" id="dims">—</span>
+    </div>
+
+    <div class="top-actions">
+      <div class="btn-group" role="group" aria-label="历史">
+        <button class="icon-btn" id="undoBtn" title="撤销（⌘Z）" disabled aria-label="撤销">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 0 12h-3"/></svg>
+        </button>
+        <button class="icon-btn" id="redoBtn" title="重做（⇧⌘Z）" disabled aria-label="重做">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9h-9a6 6 0 0 0 0 12h3"/></svg>
+        </button>
+      </div>
+
+      <span class="top-divider" aria-hidden="true"></span>
+
+      <button class="btn" id="adviceBtn" type="button" title="打开调色建议（不用先载入新图）">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>
+        建议
+      </button>
+
+      <label class="btn ghost file-btn" title="载入一张照片（也可以直接把文件拖到画面里）">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        载入
+        <input id="fileInput" type="file" accept="image/*" />
+      </label>
+
+      <div class="export-drop">
+        <button class="btn primary" id="exportBtn" type="button" aria-haspopup="menu" aria-expanded="false" title="导出当前处理结果">导出</button>
+        <div class="export-menu" id="exportMenu" role="menu" hidden>
+          <button type="button" role="menuitem" data-format="png">PNG<small>无损，保留全部效果</small></button>
+          <button type="button" role="menuitem" data-format="jpeg">JPG<small>质量 92，体积更小</small></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage" aria-label="画面">
+      <div class="stage-toolbar">
+        <div class="seg" id="viewSeg" role="tablist" aria-label="查看方式">
+          <button data-view="before" role="tab" aria-selected="false">原图</button>
+          <button data-view="split" class="on" role="tab" aria-selected="true">分割</button>
+          <button data-view="after" role="tab" aria-selected="false">处理后</button>
+        </div>
+
+        <span class="toolbar-sep" aria-hidden="true"></span>
+
+        <div class="seg quiet" id="overlaySeg" role="group" aria-label="叠加层">
+          <button data-overlay="none" class="on" title="不显示叠加层">无</button>
+          <button data-overlay="zones" title="按亮度分区着色">分区</button>
+          <button data-overlay="weight" title="显示当前滑块影响的区域">权重</button>
+          <button data-overlay="clip" title="红色为高光溢出，蓝色为暗部死黑">剪切</button>
+        </div>
+
+        <span class="toolbar-sep" aria-hidden="true"></span>
+
+        <div class="seg quiet" id="zoomSeg" role="group" aria-label="缩放">
+          <button data-zoom="fit" class="on">适应</button>
+          <button data-zoom="1">100%</button>
+          <button data-zoom="2">200%</button>
+        </div>
+
+        <span class="toolbar-spacer"></span>
+        <span class="toolbar-hint">双击画面快速看原图</span>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="view" tabindex="0" aria-label="照片预览与局部调整画布"></canvas>
+        <span class="tag before-tag">原图</span>
+        <span class="tag after-tag">处理后</span>
+        <div class="split-line" id="splitLine" aria-hidden="true"><span class="grip"></span></div>
+        <div class="probe" id="probe" hidden></div>
+        <div class="brush-cursor" id="brushCursor" hidden></div>
+        <div class="drop-hint" id="dropHint">
+          <span class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          </span>
+          <span>松开以载入这张照片</span>
+          <small>JPG · PNG · WebP，全部在本机解码</small>
+        </div>
+      </div>
+
+      <footer class="stage-foot">
+        <div class="stat"><span>平均亮度</span><b id="statLumBefore">—</b><i aria-hidden="true">→</i><b id="statLumAfter">—</b></div>
+        <div class="stat"><span>高光剪切</span><b id="statClipHi">—</b></div>
+        <div class="stat"><span>暗部剪切</span><b id="statClipLo">—</b></div>
+        <span class="overlay-legend" id="overlayLegend"></span>
+        <span class="foot-hint">拖中线对比 · 双击滑块名归零 · ← → 微调</span>
+      </footer>
+    </section>
+
+    <aside class="inspector" aria-label="调整面板">
+      <section class="hist-block">
+        <div class="block-head">
+          <h2>直方图</h2>
+          <span class="hint">左暗 · 右亮</span>
+        </div>
+        <div class="hist-wrap"><canvas id="hist"></canvas></div>
+        <div class="hist-legend">
+          <span class="lg-orig">原图</span>
+          <span class="lg-now">处理后</span>
+        </div>
+      </section>
+
+      <section class="adjust-block">
+        <div class="panel-tabs" id="adjustTabs" role="tablist" aria-label="调整类别">
+          <button data-tab="tone" class="on" role="tab" aria-selected="true">影调</button>
+          <button data-tab="color" role="tab" aria-selected="false">色彩</button>
+          <button data-tab="levels" role="tab" aria-selected="false">色阶</button>
+          <button data-tab="curve" role="tab" aria-selected="false">曲线</button>
+          <button data-tab="local" role="tab" aria-selected="false">局部</button>
+          <button data-tab="advice" role="tab" aria-selected="false">建议</button>
+        </div>
+
+        <div class="pane" data-pane="tone">
+          <div class="sliders" id="sliders"></div>
+          <div class="weights-inline">
+            <div class="mini-head">
+              <span>影响范围</span>
+              <span class="mini-hint" id="weightHint">当前滑块</span>
+            </div>
+            <canvas id="weights"></canvas>
+          </div>
+          <div class="presets" id="presets"></div>
+        </div>
+
+        <div class="pane" data-pane="color" hidden>
+          <div class="sliders" id="colorSliders"></div>
+          <p class="algo">色温 / 色调按通道增益作用在线性光上；饱和度 / 自然饱和度在显示域按亮度混合。</p>
+        </div>
+
+        <div class="pane" data-pane="levels" hidden>
+          <canvas id="levels"></canvas>
+          <div class="field-row">
+            <span class="readout" id="levelsReadout">输入 0 · 1.00 · 255</span>
+          </div>
+          <div class="field-row">
+            <label class="mini-field">
+              输出
+              <input id="outBlack" type="number" min="0" max="255" step="1" value="0" aria-label="输出黑场" />
+              <span class="dash">–</span>
+              <input id="outWhite" type="number" min="0" max="255" step="1" value="255" aria-label="输出白场" />
+            </label>
+            <button class="btn small" id="resetLevelsBtn" type="button">复位</button>
+          </div>
+          <p class="algo">拖动下方三角调整输入黑场、中间灰与输入白场。</p>
+        </div>
+
+        <div class="pane" data-pane="curve" hidden>
+          <div class="seg small curve-channels" id="curveChannels" role="group" aria-label="曲线通道">
+            <button data-ch="rgb" class="on">RGB</button>
+            <button data-ch="r">R</button>
+            <button data-ch="g">G</button>
+            <button data-ch="b">B</button>
+          </div>
+          <canvas id="curve"></canvas>
+          <div class="field-row">
+            <span class="readout" id="curveReadout">双击空白加点 · 双击节点删除</span>
+            <button class="btn small" id="resetCurveBtn" type="button">复位</button>
+          </div>
+        </div>
+
+        <div class="pane" data-pane="local" hidden>
+          <div class="local-toolbar">
+            <button class="btn small" id="addLinearBtn" type="button">＋ 线性渐变</button>
+            <button class="btn small" id="addRadialBtn" type="button">＋ 径向</button>
+            <button class="btn small" id="addBrushBtn" type="button">＋ 画笔</button>
+            <button class="btn small" id="addGroupBtn" type="button">＋ 组</button>
+          </div>
+          <div class="local-list" id="localList"></div>
+          <p class="algo local-tip">列表从上到下 = 图层从上层到下层；组可折叠，组眼控制整组显隐。</p>
+          <p class="algo" id="localEmpty">还没有局部调整。新建后可在画面上拖动范围手柄，叠加只作用在蒙版内。</p>
+
+          <div class="local-controls" id="localControls" hidden>
+            <div class="local-head">
+              <span class="local-name" id="localName">局部 1</span>
+              <span class="local-toggles">
+                <label class="check"><input type="checkbox" id="localVisible" checked /> 显示</label>
+                <label class="check"><input type="checkbox" id="localInvert" /> 反相</label>
+              </span>
+            </div>
+            <div class="sliders" id="localSliders"></div>
+
+            <div class="field-row">
+              <span class="field-label">不透明度</span>
+              <input id="localOpacity" type="range" min="0" max="100" step="1" value="100" aria-label="不透明度" />
+              <output id="localOpacityOut" class="value">100</output>
+            </div>
+            <div class="field-row">
+              <span class="field-label">混合</span>
+              <select id="localBlend" class="mini-select" aria-label="混合模式">
+                <option value="normal">正常</option>
+                <option value="multiply">正片叠底</option>
+                <option value="screen">滤色</option>
+                <option value="overlay">叠加</option>
+                <option value="soft-light">柔光</option>
+                <option value="hard-light">强光</option>
+                <option value="darken">变暗</option>
+                <option value="lighten">变亮</option>
+              </select>
+              <span class="value-spacer"></span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">所属组</span>
+              <select id="localGroupSelect" class="mini-select" aria-label="所属组"></select>
+              <span class="value-spacer"></span>
+            </div>
+            <div class="field-row" id="radialRow" hidden>
+              <span class="field-label">羽化</span>
+              <input id="localFeather" type="range" min="0" max="100" step="1" value="55" aria-label="羽化" />
+              <output id="localFeatherOut" class="value">55</output>
+            </div>
+            <div class="field-row" id="radialAngleRow" hidden>
+              <span class="field-label">旋转</span>
+              <input id="localAngle" type="range" min="-180" max="180" step="1" value="0" aria-label="旋转" />
+              <output id="localAngleOut" class="value">0</output>
+            </div>
+            <div class="field-row">
+              <span class="field-label">局部曲线</span>
+              <button class="btn small" id="localCurveToggle" type="button">展开</button>
+              <button class="btn small" id="resetLocalCurveBtn" type="button">复位</button>
+            </div>
+            <canvas id="localCurve" class="local-curve" hidden></canvas>
+            <div class="field-row" id="brushSizeRow" hidden>
+              <span class="field-label">笔刷大小</span>
+              <input id="brushSize" type="range" min="2" max="40" step="1" value="14" aria-label="笔刷大小" />
+              <output id="brushSizeOut" class="value">14</output>
+            </div>
+            <div class="field-row" id="brushHardnessRow" hidden>
+              <span class="field-label">笔刷硬度</span>
+              <input id="brushHardness" type="range" min="0" max="100" step="1" value="60" aria-label="笔刷硬度" />
+              <output id="brushHardnessOut" class="value">60</output>
+            </div>
+            <div class="local-actions">
+              <label class="check" id="brushEraseWrap" hidden><input type="checkbox" id="brushErase" /> 擦除</label>
+              <span class="toolbar-spacer"></span>
+              <button class="btn small" id="clearBrushBtn" type="button" hidden>清空笔迹</button>
+              <button class="btn small icon-only" id="layerUpBtn" type="button" title="上移一层" aria-label="上移一层">↑</button>
+              <button class="btn small icon-only" id="layerDownBtn" type="button" title="下移一层" aria-label="下移一层">↓</button>
+              <button class="btn small danger" id="deleteLocalBtn" type="button">删除</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane advice-pane" data-pane="advice" hidden id="advicePane">
+          <div class="advice-model-row" id="adviceModelRow" hidden>
+            <span class="advice-model-label">模型</span>
+            <select class="advice-model-select" id="adviceModel" aria-label="建议使用的模型"></select>
+          </div>
+          <div class="advice-summary" id="adviceSummary"></div>
+          <div class="advice-quick" id="adviceQuick"></div>
+          <div class="advice-thread" id="adviceThread" aria-live="polite"></div>
+          <form class="advice-form" id="adviceForm">
+            <input id="adviceInput" type="text" placeholder="描述想要的效果，例如：让画面更通透" autocomplete="off" aria-label="描述想要的调整" />
+            <button class="btn small" type="submit">发送</button>
+          </form>
+        </div>
+      </section>
+
+      <details class="debug-block">
+        <summary>
+          <span>调试</span>
+          <span class="summary-hint">逐段旁路 · 处理空间 · 参数</span>
+        </summary>
+        <div class="debug-body">
+          <div class="debug-grid" id="stageToggles"></div>
+          <div class="debug-row">
+            <span>处理空间</span>
+            <div class="seg small" id="spaceSeg" role="group" aria-label="处理空间">
+              <button data-space="linear" class="on">线性光</button>
+              <button data-space="srgb">sRGB 感知</button>
+            </div>
+          </div>
+          <div class="debug-row checks">
+            <label class="check"><input type="checkbox" id="showOrigHist" checked /> 原图直方图</label>
+            <label class="check"><input type="checkbox" id="probeOn" checked /> 像素探针</label>
+            <label class="check" title="实验特性：WebGL2 加速预览，最多 8 个局部图层，超出自动回退 CPU"><input type="checkbox" id="gpuToggle" /> GPU 预览</label>
+          </div>
+          <div class="debug-actions">
+            <button class="btn small" id="saveParamsBtn" type="button">保存参数</button>
+            <button class="btn small" id="loadParamsBtn" type="button">载入参数</button>
+            <button class="btn small" id="copyBtn" type="button">复制参数</button>
+            <input id="paramsFile" type="file" accept="application/json,.json" hidden />
+          </div>
+          <p class="algo" id="historyInfo">历史 1 / 1</p>
+          <p class="algo">顺序：白平衡 → 曝光 → 对比度 → 高光 → 阴影 → 白色 → 黑色 → 色阶 → 曲线 → 饱和度 → 局部蒙版</p>
+        </div>
+      </details>
+    </aside>
+  </main>
+</div>

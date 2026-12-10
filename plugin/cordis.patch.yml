@@ -1,0 +1,4 @@
+# Tone Deck bundle: one Host row, the browser half renders the panel.
+- insert:
+    - id: tone-deck
+      name: 'dsh-tone-deck'

@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Tone Deck",
+    "description": "Open Tone Deck from the sidebar. Load a photo to adjust tone, color, levels, curves, and local masks, with a live histogram, weight scope, and pixel probe; everything runs locally and nothing is uploaded. Switching panels keeps the current photo and edits. Exports use the source resolution; large images are edited at 1000px on the long edge, and brush strokes undo as whole strokes.",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": {
+    "title": "Tone Deck"
+  }
+}

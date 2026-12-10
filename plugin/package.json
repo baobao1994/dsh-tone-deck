@@ -1,0 +1,65 @@
+{
+  "name": "dsh-tone-deck",
+  "version": "1.0.0",
+  "description": "提色台 Tone Deck — 本地计算的照片调色台：影调、色彩、色阶、曲线、局部蒙版，配直方图、区域权重与像素探针，另带 DSH 建议页。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "photo",
+    "color-grading",
+    "tone",
+    "histogram",
+    "调色",
+    "修图"
+  ],
+  "license": "MIT",
+  "author": "baobao1994",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baobao1994/dsh-tone-deck.git",
+    "directory": "plugin"
+  },
+  "homepage": "https://github.com/baobao1994/dsh-tone-deck#readme",
+  "bugs": {
+    "url": "https://github.com/baobao1994/dsh-tone-deck/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  }
+}
